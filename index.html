@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sana Bir Şey Var ❤️</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: linear-gradient(to right, #ff9a9e, #fad0c4);
+            overflow: hidden;
+        }
+
+        h1 {
+            margin-top: 50px;
+            color: white;
+        }
+
+        #btn {
+            position: absolute;
+            padding: 15px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            background: #ff4d6d;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        #surprise {
+            display: none;
+            padding: 20px;
+        }
+
+        img {
+            width: 80%;
+            max-width: 300px;
+            border-radius: 15px;
+            margin-top: 10px;
+        }
+
+        p {
+            font-size: 18px;
+            color: #333;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Butona Basabilir misin? 😄</h1>
+
+    <button id="btn">BAS BAKALIM</button>
+
+    <div id="surprise">
+        <h1>Sürpriz ❤️</h1>
+
+        <img src="foto1.jpg">
+        <img src="foto2.jpg">
+        <img src="foto3.jpg">
+
+        <p>
+            Sen hayatıma gelen en güzel şeysin ❤️<br><br>
+            Seninle geçirdiğim her an benim için çok değerli.<br><br>
+            İyi ki varsın 💕
+        </p>
+    </div>
+
+    <script>
+        let count = 0;
+        const btn = document.getElementById("btn");
+        const surprise = document.getElementById("surprise");
+
+        function moveButton() {
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+
+            btn.style.left = x + "px";
+            btn.style.top = y + "px";
+
+            count++;
+
+            if (count >= 6) {
+                btn.style.display = "none";
+                surprise.style.display = "block";
+                document.body.style.overflow = "auto";
+            }
+        }
+
+        btn.addEventListener("mouseover", moveButton);
+        btn.addEventListener("click", moveButton);
+
+        // ilk konum
+        btn.style.left = "40%";
+        btn.style.top = "50%";
+    </script>
+
+</body>
+</html>
